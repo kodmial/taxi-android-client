@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Такси — клиент</string>
+    <string name="client_title">Такси</string>
+    <string name="pickup_hint">Адрес подачи</string>
+    <string name="order_taxi">Заказать такси</string>
+    <string name="message_initial">Куда поедем?</string>
+    <string name="message_order_created">Заказ на %1$s создан (демо)</string>
 </resources>

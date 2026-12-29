@@ -6,7 +6,7 @@ Android-приложение для клиентов заказа такси. М
 
 - Kotlin 2.0.0
 - Jetpack Compose (Material 3, Compose BOM 2024.12.01)
-- Android Gradle Plugin 8.5.2, Gradle 8.7+
+- Android Gradle Plugin 8.7.3, Gradle 8.9+
 - minSdk 24, targetSdk/compileSdk 35, Java 17
 
 ## Как запустить
@@ -17,7 +17,7 @@ Android-приложение для клиентов заказа такси. М
 Gradle wrapper в репозиторий намеренно не добавлен (бинарник не коммитится). Android Studio предложит использовать локальный Gradle; либо создайте wrapper вручную:
 
 ```bash
-gradle wrapper --gradle-version 8.7
+gradle wrapper --gradle-version 8.9
 ./gradlew assembleDebug
 ```
 

@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -43,7 +44,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun ClientHomeScreen() {
     var destination by remember { mutableStateOf("") }
-    var message by remember { mutableStateOf("Куда поедем?") }
+    var orderedDestination by remember { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
@@ -53,14 +54,14 @@ private fun ClientHomeScreen() {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Такси",
+            text = stringResource(R.string.client_title),
             style = MaterialTheme.typography.headlineMedium
         )
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedTextField(
             value = destination,
             onValueChange = { destination = it },
-            label = { Text("Адрес подачи") },
+            label = { Text(stringResource(R.string.pickup_hint)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -68,18 +69,20 @@ private fun ClientHomeScreen() {
         Button(
             onClick = {
                 if (destination.isNotBlank()) {
-                    message = "Заказ на ${destination.trim()} создан (демо)"
+                    orderedDestination = destination.trim()
                     destination = ""
                 }
             },
             enabled = destination.isNotBlank(),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Заказать такси")
+            Text(stringResource(R.string.order_taxi))
         }
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = message,
+            text = orderedDestination?.let {
+                stringResource(R.string.message_order_created, it)
+            } ?: stringResource(R.string.message_initial),
             style = MaterialTheme.typography.bodyMedium
         )
     }
