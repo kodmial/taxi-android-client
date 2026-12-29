@@ -14,10 +14,9 @@ Android-приложение для клиентов заказа такси. М
 1. Открыть папку в Android Studio (Ladybug или новее) и дождаться синхронизации Gradle.
 2. Запустить конфигурацию `app` на эмуляторе или устройстве.
 
-Gradle wrapper в репозиторий намеренно не добавлен (бинарник не коммитится). Android Studio предложит использовать локальный Gradle; либо создайте wrapper вручную:
+В репозиторий включён Gradle wrapper 8.9 (JDK 17+):
 
 ```bash
-gradle wrapper --gradle-version 8.9
 ./gradlew assembleDebug
 ```
 
